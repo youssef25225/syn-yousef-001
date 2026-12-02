@@ -1,0 +1,11 @@
+{
+  "record_type": "ACTUAL_RESULT",
+  "case_id": "SYN-YOUSEF-001",
+  "execution_status": "PENDING_APPROVAL",
+  "validation_status": "NOT_RUN",
+  "score": null,
+  "errors": [],
+  "warnings": [],
+  "notes": "No API validation has been run. Actual API validation is pending Ali's approval of the named test environment. The synthetic brief and expected checks stay offline until then. This file must only be updated with a real observed response."
+}
+

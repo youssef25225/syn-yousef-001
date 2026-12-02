@@ -1,0 +1,23 @@
+[project]
+name = "syn-yousef-001"
+version = "0.1.0"
+description = "SYN-YOUSEF-001: synthetic brief, offline validation, and PDF/TXT ingestion for Arabic documents"
+requires-python = ">=3.10"
+dependencies = ["pypdf>=4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyflakes>=3"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["live: needs the real API (URL and credentials); skipped by default"]
+addopts = "-ra"
+

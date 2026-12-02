@@ -1,0 +1,52 @@
+{
+  "case_id": "SYN-YOUSEF-001",
+  "client_name": "Synthetic Research Client",
+  "project_title": "AI Arabic Document Summarization Assistant",
+  "project_description": "AI Arabic Document Summarization Assistant is a synthetic project for a fictional research organization that needs to reduce the time its staff spend reading long Arabic documents. The assistant accepts PDF and TXT documents, extracts their text, and produces concise structured Arabic summaries. The initial language scope is limited to Modern Standard Arabic (MSA), Egyptian Arabic, and General Saudi Arabic. Long documents are divided into manageable segments, each segment is summarized individually, and the intermediate summaries are combined into a final summary using hierarchical summarization. Summaries must preserve important source information and must not introduce unsupported facts. The system summarizes Arabic documents and does not translate them. Scanned PDFs that require OCR are outside the initial prototype scope. The project is planned for a 12-week timeline with a synthetic budget of USD 45,000.",
+  "objectives": [
+    "Reduce the time required to understand long Arabic documents.",
+    "Produce concise summaries that preserve important information from the source document.",
+    "Support Modern Standard Arabic (MSA), Egyptian Arabic, and General Saudi Arabic.",
+    "Process long documents through hierarchical summarization: segment, summarize each segment, then combine into a final summary.",
+    "Make important information easy to access through structured summaries and key points."
+  ],
+  "requirements": [
+    "FR-01: The system shall accept document uploads in PDF and TXT formats.",
+    "FR-02: The system shall extract text from supported PDF and TXT documents.",
+    "FR-03: The system shall handle Arabic Unicode text and right-to-left (RTL) text correctly during extraction, processing, and output.",
+    "FR-04: The system shall process documents written in Modern Standard Arabic (MSA), Egyptian Arabic, and General Saudi Arabic.",
+    "FR-05: The system shall segment long documents into manageable chunks.",
+    "FR-06: The system shall generate an intermediate summary for each chunk and combine the intermediate summaries into a final hierarchical summary.",
+    "FR-07: The system shall preserve key facts in the summary and shall reproduce names, dates, and numerical values exactly as they appear in the source document, keeping the digit script of the source (Arabic-Indic or Western digits) without conversion.",
+    "FR-08: The system shall produce a structured Arabic summary containing an overview and key points.",
+    "FR-09: The system shall link each key point in the summary to the source page (for PDF) or source segment (for TXT) it was derived from.",
+    "FR-10: The system shall reject unsupported file formats, corrupted or unreadable files, and PDFs with no extractable text layer (such as scanned PDFs that require OCR), and shall report each case with a clear error message.",
+    "NFR-01: Summaries shall preserve the meaning of the source document (semantic preservation), verified by manual review of a sample of summaries against the source documents by a reviewer who reads Arabic.",
+    "NFR-02: Summaries shall be grounded in the source document and shall not contain facts, names, dates, or numbers that are absent from the source.",
+    "NFR-03: The system shall keep every summarization call within the model input-length limit by segmenting long documents; the limit value will be defined during implementation.",
+    "NFR-04: The system shall report errors clearly, with a message that identifies the failed step.",
+    "NFR-05: The system shall use consistent Arabic text encoding (UTF-8) throughout processing."
+  ],
+  "constraints": [
+    "Only PDF and TXT formats are supported.",
+    "Scanned PDFs that require OCR are excluded from the initial prototype scope.",
+    "The initial language scope is limited to Modern Standard Arabic (MSA), Egyptian Arabic, and General Saudi Arabic. Support for all Arabic dialects is not claimed.",
+    "Translation is outside the project scope.",
+    "Generated summaries must be grounded in the source documents.",
+    "Only synthetic documents are used for development and testing.",
+    "File-size and input-length limits will be defined during implementation; this brief does not set specific values."
+  ],
+  "deliverables": [
+    "PDF/TXT ingestion module",
+    "Arabic text extraction and preprocessing module",
+    "Arabic language and dialect processing component for MSA, Egyptian Arabic, and General Saudi Arabic",
+    "Hierarchical summarization pipeline with document segmentation, chunk summaries, and final summary generation",
+    "Structured Arabic summary generator with overview, key points, and source references",
+    "Error handling and error reporting component for unsupported formats and processing failures",
+    "Synthetic Arabic test document set and test cases",
+    "Technical documentation and user guide"
+  ],
+  "timeline": "12 weeks: weeks 1-2 requirements and synthetic data preparation; weeks 3-5 ingestion, extraction and Arabic preprocessing; weeks 6-8 segmentation and hierarchical summarization; weeks 9-10 structured summaries, source linking and error handling; weeks 11-12 testing, documentation and delivery.",
+  "budget": "USD 45,000 (synthetic budget for this exercise)"
+}
+

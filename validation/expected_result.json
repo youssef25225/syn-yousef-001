@@ -1,0 +1,66 @@
+{
+  "record_type": "EXPECTED_RESULT",
+  "case_id": "SYN-YOUSEF-001",
+  "source_of_expectation": "Derived offline from the Brief-to-Package Validation API source (main.py, schemas.py, package_generator.py, sample_data.py, validator.py) pasted by the repository owner on 2026-12-01. The parity check imports only schemas.py, package_generator.py and validator.py from that source. The pasted source was executed in-process offline (FastAPI TestClient, no network) on the sample brief, and the expectation matches that run. It is an expectation for the deployed API, not an observed result from it.",
+  "validation_status": "PASS",
+  "score": 100,
+  "total_checks": 8,
+  "passed_checks": 8,
+  "errors": 0,
+  "warnings": 0,
+  "checks": [
+    {
+      "name": "required_fields_presence",
+      "expected": "PASS",
+      "rule_verified": true,
+      "rule": "case_id, client_name, project_title, project_description, timeline are non-blank, and the generated package has a non-blank project_overview and timeline."
+    },
+    {
+      "name": "objectives_not_empty",
+      "expected": "PASS",
+      "rule_verified": true,
+      "rule": "Brief has at least one non-blank objective."
+    },
+    {
+      "name": "requirements_not_empty",
+      "expected": "PASS",
+      "rule_verified": true,
+      "rule": "Brief has at least one non-blank requirement."
+    },
+    {
+      "name": "deliverables_not_empty",
+      "expected": "PASS",
+      "rule_verified": true,
+      "rule": "Brief has at least one non-blank deliverable."
+    },
+    {
+      "name": "requirements_coverage",
+      "expected": "PASS",
+      "rule_verified": true,
+      "rule": "Every stripped brief requirement appears in the package. The generator copies them verbatim."
+    },
+    {
+      "name": "deliverables_coverage",
+      "expected": "PASS",
+      "rule_verified": true,
+      "rule": "Every stripped brief deliverable appears in the package. The generator copies them verbatim."
+    },
+    {
+      "name": "project_details_consistency",
+      "expected": "PASS",
+      "rule_verified": true,
+      "rule": "project_title is a substring of project_overview, and timeline and budget match the brief after stripping. The generator copies timeline and budget verbatim."
+    },
+    {
+      "name": "no_information_loss",
+      "expected": "PASS",
+      "rule_verified": true,
+      "rule": "Brief objectives and constraints are all preserved in the package."
+    }
+  ],
+  "warning_rules": "Warnings appear only if budget is empty or constraints are empty. The brief has both, so 0 warnings.",
+  "scoring_rule": "score = round(passed checks / total checks * 100). Status is PASS only with zero errors and score 100.",
+  "emulation_limits": "The emulator does not model ProjectBrief schema validation; the original returns HTTP 422 for missing required fields, wrong types and blank required strings before any check runs. Checks 5-8 pass by construction unless simulate_loss is used.",
+  "notes": "Parity between validation/emulate_validator_offline.py and the pasted original source was checked on the sample brief and 13 mutated briefs, each with and without simulate_loss. All matched. With simulate_loss on the sample brief the original returns FAIL, score 88, with requirements_coverage failing. The expectation holds only if the deployed API runs the same logic as the pasted source. The real result comes from the approved API run recorded in actual_result.json."
+}
+
