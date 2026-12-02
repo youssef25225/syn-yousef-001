@@ -1,0 +1,469 @@
+{
+  "record_type": "EMULATOR_PARITY",
+  "note": "Offline. The original source (main.py, schemas.py, package_generator.py, sample_data.py, validator.py) was pasted by the repository owner and is not stored here; this check imports only schemas.py, package_generator.py and validator.py. Run with the path to a directory containing app/schemas.py, app/package_generator.py, app/validator.py.",
+  "generated_at": "2026-12-01T19:28:28+02:00",
+  "command": "python validation/check_emulator_parity.py <original_dir>",
+  "compared": 28,
+  "matched": 28,
+  "comparisons": [
+    {
+      "case": "sample",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": []
+      }
+    },
+    {
+      "case": "sample",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 88,
+        "failed_checks": [
+          "requirements_coverage"
+        ],
+        "error_count": 1,
+        "warnings": []
+      }
+    },
+    {
+      "case": "budget_removed",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": [
+          "Budget is unspecified in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "budget_removed",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 88,
+        "failed_checks": [
+          "requirements_coverage"
+        ],
+        "error_count": 1,
+        "warnings": [
+          "Budget is unspecified in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "budget_empty",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": [
+          "Budget is unspecified in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "budget_empty",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 88,
+        "failed_checks": [
+          "requirements_coverage"
+        ],
+        "error_count": 1,
+        "warnings": [
+          "Budget is unspecified in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "budget_whitespace",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": [
+          "Budget is unspecified in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "budget_whitespace",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 88,
+        "failed_checks": [
+          "requirements_coverage"
+        ],
+        "error_count": 1,
+        "warnings": [
+          "Budget is unspecified in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "constraints_removed",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": [
+          "No explicit constraints were defined in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "constraints_removed",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 88,
+        "failed_checks": [
+          "requirements_coverage"
+        ],
+        "error_count": 1,
+        "warnings": [
+          "No explicit constraints were defined in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "constraints_empty_list",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": [
+          "No explicit constraints were defined in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "constraints_empty_list",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 88,
+        "failed_checks": [
+          "requirements_coverage"
+        ],
+        "error_count": 1,
+        "warnings": [
+          "No explicit constraints were defined in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "constraints_only_blank_items",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": [
+          "No explicit constraints were defined in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "constraints_only_blank_items",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 88,
+        "failed_checks": [
+          "requirements_coverage"
+        ],
+        "error_count": 1,
+        "warnings": [
+          "No explicit constraints were defined in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "budget_and_constraints_removed",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": [
+          "Budget is unspecified in the project brief.",
+          "No explicit constraints were defined in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "budget_and_constraints_removed",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 88,
+        "failed_checks": [
+          "requirements_coverage"
+        ],
+        "error_count": 1,
+        "warnings": [
+          "Budget is unspecified in the project brief.",
+          "No explicit constraints were defined in the project brief."
+        ]
+      }
+    },
+    {
+      "case": "padded_strings",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": []
+      }
+    },
+    {
+      "case": "padded_strings",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 88,
+        "failed_checks": [
+          "requirements_coverage"
+        ],
+        "error_count": 1,
+        "warnings": []
+      }
+    },
+    {
+      "case": "blank_items_in_lists",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": []
+      }
+    },
+    {
+      "case": "blank_items_in_lists",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 88,
+        "failed_checks": [
+          "requirements_coverage"
+        ],
+        "error_count": 1,
+        "warnings": []
+      }
+    },
+    {
+      "case": "duplicate_requirement",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": []
+      }
+    },
+    {
+      "case": "duplicate_requirement",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": []
+      }
+    },
+    {
+      "case": "single_requirement",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": []
+      }
+    },
+    {
+      "case": "single_requirement",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 75,
+        "failed_checks": [
+          "requirements_not_empty",
+          "requirements_coverage"
+        ],
+        "error_count": 2,
+        "warnings": []
+      }
+    },
+    {
+      "case": "single_requirement_padded",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": []
+      }
+    },
+    {
+      "case": "single_requirement_padded",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 75,
+        "failed_checks": [
+          "requirements_not_empty",
+          "requirements_coverage"
+        ],
+        "error_count": 2,
+        "warnings": []
+      }
+    },
+    {
+      "case": "arabic_content",
+      "simulate_loss": false,
+      "match": true,
+      "original": {
+        "status": "PASS",
+        "score": 100,
+        "failed_checks": [],
+        "error_count": 0,
+        "warnings": []
+      }
+    },
+    {
+      "case": "arabic_content",
+      "simulate_loss": true,
+      "match": true,
+      "original": {
+        "status": "FAIL",
+        "score": 75,
+        "failed_checks": [
+          "requirements_not_empty",
+          "requirements_coverage"
+        ],
+        "error_count": 2,
+        "warnings": []
+      }
+    }
+  ],
+  "schema_rejection_cases": [
+    {
+      "case": "missing_case_id",
+      "original": "rejected",
+      "emulator": "raised KeyError"
+    },
+    {
+      "case": "missing_client_name",
+      "original": "rejected",
+      "emulator": "raised KeyError"
+    },
+    {
+      "case": "missing_project_title",
+      "original": "rejected",
+      "emulator": "raised KeyError"
+    },
+    {
+      "case": "missing_project_description",
+      "original": "rejected",
+      "emulator": "raised KeyError"
+    },
+    {
+      "case": "missing_timeline",
+      "original": "rejected",
+      "emulator": "raised KeyError"
+    },
+    {
+      "case": "missing_objectives",
+      "original": "rejected",
+      "emulator": "accepted"
+    },
+    {
+      "case": "missing_requirements",
+      "original": "rejected",
+      "emulator": "accepted"
+    },
+    {
+      "case": "missing_deliverables",
+      "original": "rejected",
+      "emulator": "accepted"
+    },
+    {
+      "case": "blank_timeline",
+      "original": "rejected",
+      "emulator": "accepted"
+    },
+    {
+      "case": "objectives_only_blank",
+      "original": "rejected",
+      "emulator": "accepted"
+    },
+    {
+      "case": "requirements_string",
+      "original": "rejected",
+      "emulator": "accepted"
+    },
+    {
+      "case": "timeline_integer",
+      "original": "rejected",
+      "emulator": "raised AttributeError"
+    }
+  ],
+  "documented_difference": "The original rejects these inputs with HTTP 422 before any check runs; the emulator does not model request schema validation."
+}
+

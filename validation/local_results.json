@@ -1,0 +1,92 @@
+{
+  "record_type": "LOCAL_RESULTS",
+  "note": "Offline runs only. Not an API result. validation/actual_result.json is unchanged.",
+  "generated_at": "2026-12-02T11:04:32+02:00",
+  "commands": [
+    "python validation/check_brief_local.py",
+    "python validation/emulate_validator_offline.py",
+    "python validation/record_local_results.py"
+  ],
+  "sample_brief": {
+    "local_validator": {
+      "errors": [],
+      "scope_and_consistency": [
+        [],
+        [],
+        []
+      ]
+    }
+  },
+  "invalid_briefs": {
+    "missing_objectives": [
+      {
+        "field": "objectives",
+        "problem": "missing required field: objectives",
+        "expected": "list of strings"
+      }
+    ],
+    "timeline_integer": [
+      {
+        "field": "timeline",
+        "problem": "timeline must be a string, got int",
+        "expected": "string"
+      }
+    ],
+    "requirements_string": [
+      {
+        "field": "requirements",
+        "problem": "requirements must be a list of strings, got str",
+        "expected": "list of strings"
+      }
+    ],
+    "deliverable_object": [
+      {
+        "field": "deliverables[0]",
+        "problem": "deliverables[0] must be a string, got dict",
+        "expected": "string"
+      }
+    ],
+    "client_name_blank": [
+      {
+        "field": "client_name",
+        "problem": "client_name is blank",
+        "expected": "non-blank string"
+      }
+    ],
+    "duplicate_id": [
+      {
+        "field": "requirements[15]",
+        "problem": "duplicate requirement ID FR-01",
+        "expected": "unique ID",
+        "requirement_id": "FR-01"
+      }
+    ]
+  },
+  "emulator": {
+    "sample_brief": {
+      "status": "PASS",
+      "score": 100,
+      "checks": {
+        "required_fields_presence": true,
+        "objectives_not_empty": true,
+        "requirements_not_empty": true,
+        "deliverables_not_empty": true,
+        "requirements_coverage": true,
+        "deliverables_coverage": true,
+        "project_details_consistency": true,
+        "no_information_loss": true
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "sample_brief_simulated_loss": {
+      "status": "FAIL",
+      "score": 88,
+      "errors": [
+        "requirements_coverage"
+      ],
+      "warnings": []
+    }
+  }
+}
+
