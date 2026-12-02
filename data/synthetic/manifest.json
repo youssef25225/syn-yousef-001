@@ -1,0 +1,144 @@
+{
+  "synthetic": true,
+  "documents": [
+    {
+      "document_id": "DOC-01",
+      "files": {
+        "txt": "doc1_msa_admin_report.txt",
+        "pdf": "doc1_msa_admin_report.pdf"
+      },
+      "language_variety": "MSA",
+      "document_type": "administrative report",
+      "word_count_txt": 320,
+      "pdf_pages": 2,
+      "section_count": 6,
+      "section_basis": "headings starting with 'القسم'",
+      "expected_entities": [
+        "شركة وادي النور للخدمات اللوجستية",
+        "عمرو عبد العزيز"
+      ],
+      "expected_dates_and_numbers": [
+        "28 مارس 2026",
+        "182,400",
+        "94.6",
+        "1,250,000",
+        "96,800,000",
+        "11,300,000"
+      ],
+      "test_purpose": "Formal MSA report with several headed sections and figures spread across sections."
+    },
+    {
+      "document_id": "DOC-02",
+      "files": {
+        "txt": "doc2_egyptian_meeting.txt",
+        "pdf": "doc2_egyptian_meeting.pdf"
+      },
+      "language_variety": "Egyptian Arabic",
+      "document_type": "internal meeting report",
+      "word_count_txt": 302,
+      "pdf_pages": 2,
+      "section_count": 8,
+      "section_basis": "blank-line separated blocks",
+      "expected_entities": [
+        "شركة السلام للتجارة والتوزيع",
+        "كريم الشاذلي",
+        "منى حلمي"
+      ],
+      "expected_dates_and_numbers": [
+        "14 أبريل 2026",
+        "4,750,000",
+        "320,000",
+        "1,850",
+        "612,000",
+        "95,000",
+        "12:45",
+        "217"
+      ],
+      "test_purpose": "Colloquial Egyptian meeting minutes with decisions and tasks assigned to named people."
+    },
+    {
+      "document_id": "DOC-03",
+      "files": {
+        "txt": "doc3_saudi_ops_update.txt",
+        "pdf": "doc3_saudi_ops_update.pdf"
+      },
+      "language_variety": "General Saudi Arabic",
+      "document_type": "operations update",
+      "word_count_txt": 313,
+      "pdf_pages": 2,
+      "section_count": 7,
+      "section_basis": "blank-line separated blocks",
+      "expected_entities": [
+        "شركة مسارات الخليج للتقنية",
+        "فهد العتيبي",
+        "نورة القحطاني",
+        "عبدالله الدوسري"
+      ],
+      "expected_dates_and_numbers": [
+        "8 يناير 2026",
+        "15 فبراير 2026",
+        "1,780,000",
+        "2,300,000",
+        "520,000",
+        "18,000"
+      ],
+      "test_purpose": "Everyday Gulf-flavoured operational report with decisions, dates and amounts."
+    },
+    {
+      "document_id": "DOC-04",
+      "files": {
+        "txt": "doc4_mixed_branches_memo.txt",
+        "pdf": "doc4_mixed_branches_memo.pdf"
+      },
+      "language_variety": "Mixed (MSA with Egyptian and Saudi expressions)",
+      "document_type": "inter-branch memo",
+      "word_count_txt": 343,
+      "pdf_pages": 2,
+      "section_count": 7,
+      "section_basis": "blank-line separated blocks",
+      "expected_entities": [
+        "مجموعة درة الصحراء القابضة",
+        "هشام رضوان",
+        "متعب الحربي"
+      ],
+      "expected_dates_and_numbers": [
+        "7 مايو 2026",
+        "1 يونيو 2026",
+        "25 يونيو 2026",
+        "14,300",
+        "9,850"
+      ],
+      "test_purpose": "One document mixing writing styles within the same paragraphs."
+    },
+    {
+      "document_id": "DOC-05",
+      "files": {
+        "txt": "doc5_long_annual_report.txt",
+        "pdf": "doc5_long_annual_report.pdf"
+      },
+      "language_variety": "MSA",
+      "document_type": "long annual report",
+      "word_count_txt": 945,
+      "pdf_pages": 4,
+      "section_count": 12,
+      "section_basis": "headings starting with 'القسم'",
+      "expected_entities": [
+        "شركة الريان للاتصالات",
+        "سارة المهيري"
+      ],
+      "expected_dates_and_numbers": [
+        "3,200,000",
+        "48,200",
+        "2,650,000",
+        "340,000",
+        "405,000",
+        "1,175,000",
+        "8,350,000",
+        "27,950",
+        "12 فبراير 2026"
+      ],
+      "test_purpose": "Long multi-page document with cross-referenced sections for long-document handling."
+    }
+  ]
+}
+
