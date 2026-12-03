@@ -63,3 +63,10 @@ def test_compare_accepts_identical_validation_and_package_outputs():
         "package": {"objectives": ["A"], "assumptions": []},
     }
     assert parity.compare(result, dict(result))
+
+
+def test_historical_record_explicitly_excludes_package_parity():
+    scope = RECORD["historical_scope"]
+    assert scope["validation_outcomes_only"] is True
+    assert scope["package_parity_recorded"] is False
+    assert "did NOT" in scope["clarification"]

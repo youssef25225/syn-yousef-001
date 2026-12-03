@@ -1,6 +1,6 @@
 {
   "record_type": "EMULATOR_PARITY",
-  "note": "Offline. The original source (main.py, schemas.py, package_generator.py, sample_data.py, validator.py) was pasted by the repository owner and is not stored here; this check imports only schemas.py, package_generator.py and validator.py. Run with the path to a directory containing app/schemas.py, app/package_generator.py, app/validator.py.",
+  "note": "Offline. The original source (main.py, schemas.py, package_generator.py, sample_data.py, validator.py) was pasted by the repository owner and is not stored here; this check imports only schemas.py, package_generator.py and validator.py. Run with the path to a directory containing app/schemas.py, app/package_generator.py, app/validator.py. Historical limitation: the 28/28 record compared validation outcomes only and did NOT record generated package parity.",
   "generated_at": "2026-12-01T19:28:28+02:00",
   "command": "python validation/check_emulator_parity.py <original_dir>",
   "compared": 28,
@@ -464,6 +464,10 @@
       "emulator": "raised AttributeError"
     }
   ],
-  "documented_difference": "The original rejects these inputs with HTTP 422 before any check runs; the emulator does not model request schema validation."
+  "documented_difference": "The original rejects these inputs with HTTP 422 before any check runs; the emulator does not model request schema validation.",
+  "historical_scope": {
+    "validation_outcomes_only": true,
+    "package_parity_recorded": false,
+    "clarification": "The historical 28/28 record compared validation outcomes only. It did NOT capture or compare generated package outputs. This is a historical record, not a regenerated package-parity result."
+  }
 }
-

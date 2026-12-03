@@ -24,6 +24,9 @@ def fold(s):
 def norm(s):
     return re.sub(r"\s+", " ", fold(s)).strip()
 
+def exact_contains(fact, text):
+    return fact in text
+
 def canon(s):
     return re.sub(r"[^\w0-9.,]", "", fold(s))
 
@@ -37,4 +40,3 @@ def pdf_contains(fact, text):
     if is_date(fact):
         return canon(fact) in canon(text)
     return norm(fact) in norm(text)
-
