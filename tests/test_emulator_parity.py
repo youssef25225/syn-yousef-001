@@ -34,3 +34,32 @@ def test_emulator_matches_original_source(tmp_path, monkeypatch):
     record = parity.main(os.environ["SYN_ORIGINAL_APP"])
     assert record["matched"] == record["compared"]
 
+
+
+def test_compare_detects_generated_package_differences():
+    original = {
+        "status": "PASS", "score": 100, "checks": [("check_a", True)],
+        "failed_checks": [], "error_count": 0, "warnings": [],
+        "package": {"objectives": ["A"], "assumptions": []},
+    }
+    emulated = {**original, "package": {"objectives": ["B"], "assumptions": []}}
+    assert not parity.compare(original, emulated)
+
+
+def test_compare_requires_package_on_both_sides():
+    original = {
+        "status": "PASS", "score": 100, "checks": [("check_a", True)],
+        "failed_checks": [], "error_count": 0, "warnings": [],
+        "package": {"objectives": ["A"]},
+    }
+    emulated = {key: value for key, value in original.items() if key != "package"}
+    assert not parity.compare(original, emulated)
+
+
+def test_compare_accepts_identical_validation_and_package_outputs():
+    result = {
+        "status": "PASS", "score": 100, "checks": [("check_a", True)],
+        "failed_checks": [], "error_count": 0, "warnings": [],
+        "package": {"objectives": ["A"], "assumptions": []},
+    }
+    assert parity.compare(result, dict(result))

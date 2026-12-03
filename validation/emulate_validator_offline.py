@@ -13,7 +13,7 @@ ASSUMPTIONS = [
 def clean(xs):
     return [x.strip() for x in xs if x and x.strip()]
 
-def run(b, simulate_loss=False):
+def run_with_package(b, simulate_loss=False):
     b = dict(b)
     for k in REQUIRED_STR:
         b[k] = b[k].strip()
@@ -75,7 +75,12 @@ def run(b, simulate_loss=False):
     score = int(round(passed / len(checks) * 100)) if checks else 0
     errors = [n for n, p in checks if not p]
     status = "PASS" if not errors and score == 100 else "FAIL"
-    return status, score, checks, errors, warnings
+    return status, score, checks, errors, warnings, pkg
+
+
+def run(b, simulate_loss=False):
+    """Preserve the public validation result while exposing package output for parity checks."""
+    return run_with_package(b, simulate_loss=simulate_loss)[:5]
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent.parent

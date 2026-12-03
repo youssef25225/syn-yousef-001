@@ -63,12 +63,19 @@ def original_run(original, brief, loss):
     }
 
 def emulator_run(brief, loss):
-    status, score, checks, errors, warnings = emulator.run(brief, simulate_loss=loss)
-    return {"status": status, "score": score, "checks": list(checks), "failed_checks": errors, "error_count": len(errors), "warnings": warnings}
+    status, score, checks, errors, warnings, package = emulator.run_with_package(brief, simulate_loss=loss)
+    return {"status": status, "score": score, "checks": list(checks), "failed_checks": errors, "error_count": len(errors), "warnings": warnings, "package": package}
 
 def compare(original_result, emulated):
-    keys = ("status", "score", "checks", "failed_checks", "error_count", "warnings")
-    return all(original_result[k] == emulated[k] if k != "checks" else [tuple(c) for c in emulated[k]] == [tuple(c) for c in original_result[k]] for k in keys)
+    keys = ("status", "score", "checks", "failed_checks", "error_count", "warnings", "package")
+    if any(key not in original_result or key not in emulated for key in keys):
+        return False
+    return all(
+        original_result[key] == emulated[key]
+        if key not in ("checks",)
+        else [tuple(c) for c in emulated[key]] == [tuple(c) for c in original_result[key]]
+        for key in keys
+    )
 
 def main(original_dir):
     sys.path.insert(0, str(Path(original_dir)))
@@ -82,7 +89,7 @@ def main(original_dir):
         for loss in (False, True):
             o = original_run(original, brief, loss)
             e = emulator_run(brief, loss)
-            comparisons.append({"case": name, "simulate_loss": loss, "match": compare(o, e), "original": {k: o[k] for k in ("status", "score", "failed_checks", "error_count", "warnings")}})
+            comparisons.append({"case": name, "simulate_loss": loss, "match": compare(o, e), "package_match": o["package"] == e["package"], "original": {k: o[k] for k in ("status", "score", "failed_checks", "error_count", "warnings")}})
     rejections = []
     for name, brief in schema_rejections(base).items():
         try:
