@@ -1,4 +1,4 @@
-# SYN-YOUSSEF-001
+# SYN-YOUSEF-001
 
 Arabic Document Summarization – Validation Toolkit
 
