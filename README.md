@@ -39,8 +39,8 @@ python --version
 Install Git from "git-scm.com" (https://git-scm.com/), then open PowerShell:
 
 ```
-git clone https://github.com/youssef25225/syn-youssef-001.git
-cd syn-youssef-001
+git clone https://github.com/youssef25225/syn-yousef-001.git
+cd syn-yousef-001
 ```
 
 The repository is private, so you'll need a GitHub account with access to it.
